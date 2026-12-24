@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}{{ it.Название }}{% endblock %}{% block body %}
+<div class="head"><h1>{{ it.Название }}</h1>
+<div><a class="btn" href="{{ url_for('item_form', art=it.Артикул) }}">Изменить</a>
+<form class="inline" method="post" action="{{ url_for('item_delete', art=it.Артикул) }}" onsubmit="return confirm('Удалить товар?')"><button class="btn danger">Удалить</button></form></div></div>
+<table class="kv">
+<tr><th>Артикул</th><td>{{ it.Артикул }}</td></tr><tr><th>Категория</th><td>{{ it.Категория }}</td></tr>
+<tr><th>Производитель</th><td>{{ it.Производитель }}</td></tr><tr><th>Вид животного</th><td>{{ it.ВидЖивотного }}</td></tr>
+<tr><th>Цена</th><td><b>{{ it.Цена|money }}</b></td></tr><tr><th>Статус</th><td>{{ it.Статус }}</td></tr>
+<tr><th>Вес / объём</th><td>{{ it.ВесОбъём or '—' }}</td></tr><tr><th>Срок годности</th><td>{{ it.СрокГодности|date }}</td></tr>
+<tr><th>Описание</th><td>{{ it.Описание or '—' }}</td></tr><tr><th>Состав</th><td>{{ it.Состав or '—' }}</td></tr>
+<tr><th>Фото</th><td>{{ it.Фото or '—' }}</td></tr>
+<tr><th>Поставка</th><td><a href="{{ url_for('supply_detail', did=it.НомерПоставки) }}">№{{ it.НомерПоставки }}</a> от {{ it.ДатаПоставки|date }}, {{ it.НазваниеПоставщика }}</td></tr></table>
+<h2>Заказы с этим товаром</h2>
+<table><tr><th>Заказ</th><th>Дата</th><th>Статус</th><th class="r">Кол-во</th><th class="r">Цена</th></tr>
+{% for h in hist %}<tr><td><a href="{{ url_for('order_detail', num=h.НомерЗаказа) }}">№{{ h.НомерЗаказа }}</a></td><td>{{ h.Дата|date }}</td><td>{{ h.Статус }}</td><td class="r">{{ h.Количество }}</td><td class="r">{{ h.ЦенаНаМоментПродажи|money }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Товар ещё не заказывали</td></tr>{% endfor %}</table>{% endblock %}

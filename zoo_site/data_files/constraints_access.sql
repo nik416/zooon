@@ -1,0 +1,10 @@
+﻿-- Связи и уникальный индекс для связи 1:1
+ALTER TABLE [Поставка] ADD CONSTRAINT fk_Поставка_КодПоставщика FOREIGN KEY ([КодПоставщика]) REFERENCES [Поставщик] ([КодПоставщика])
+ALTER TABLE [Товар] ADD CONSTRAINT fk_Товар_КодПоставки FOREIGN KEY ([КодПоставки]) REFERENCES [Поставка] ([КодПоставки])
+ALTER TABLE [Заказ] ADD CONSTRAINT fk_Заказ_КодКлиента FOREIGN KEY ([КодКлиента]) REFERENCES [Клиент] ([КодКлиента])
+ALTER TABLE [Заказ] ADD CONSTRAINT fk_Заказ_КодМенеджера FOREIGN KEY ([КодМенеджера]) REFERENCES [Менеджер] ([КодМенеджера])
+ALTER TABLE [Заказ] ADD CONSTRAINT fk_Заказ_КодУслуги FOREIGN KEY ([КодУслуги]) REFERENCES [Услуга] ([КодУслуги])
+ALTER TABLE [СоставЗаказа] ADD CONSTRAINT fk_СоставЗаказа_НомерЗаказа FOREIGN KEY ([НомерЗаказа]) REFERENCES [Заказ] ([НомерЗаказа])
+ALTER TABLE [СоставЗаказа] ADD CONSTRAINT fk_СоставЗаказа_Артикул FOREIGN KEY ([Артикул]) REFERENCES [Товар] ([Артикул])
+ALTER TABLE [Оплата] ADD CONSTRAINT fk_Оплата_НомерЗаказа FOREIGN KEY ([НомерЗаказа]) REFERENCES [Заказ] ([НомерЗаказа])
+CREATE UNIQUE INDEX ux_Оплата_НомерЗаказа ON [Оплата] ([НомерЗаказа])

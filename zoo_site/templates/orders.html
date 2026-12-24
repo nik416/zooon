@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Заказы{% endblock %}{% block body %}
+<div class="head"><h1>Заказы</h1><a class="btn" href="{{ url_for('order_new') }}">+ Оформить заказ</a></div>
+<form class="filters" method="get"><select name="st" onchange="this.form.submit()"><option value="">Все статусы</option>{% for s in ORDER_STATUSES %}<option {{ 'selected' if st == s }}>{{ s }}</option>{% endfor %}</select></form>
+<div class="scroll"><table><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Менеджер</th><th>Услуга</th><th>Статус</th><th class="r">Сумма</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('order_detail', num=r.НомерЗаказа) }}">{{ r.НомерЗаказа }}</a></td><td>{{ r.Дата|date }}</td><td>{{ r.ФИОКлиента }}</td><td>{{ r.ФИОМенеджера }}</td><td>{{ r.НазваниеУслуги or '—' }}</td><td>{{ r.Статус }}</td><td class="r">{{ r.ИтоговаяСумма|money }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Заказов нет</td></tr>{% endfor %}</table></div>{% endblock %}

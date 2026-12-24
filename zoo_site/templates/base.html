@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Зоомагазин{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="{{ url_for('index') }}">Зоомагазин SIGMADog</a>
+  <nav>
+    {% set nav = [('index','Главная'),('items','Товары'),('orders','Заказы'),('clients','Клиенты'),('managers','Менеджеры'),('services','Услуги'),('supplies','Поставки'),('payments','Оплаты'),('reports','Отчёты')] %}
+    {% for ep, label in nav %}<a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint == ep else '' }}">{{ label }}</a>{% endfor %}
+  </nav></div></header>
+<main class="wrap">
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body></html>

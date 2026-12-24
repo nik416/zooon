@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Отчёты{% endblock %}{% block body %}
+<h1>Отчёты</h1><p class="muted">Выручка считается по выданным заказам.</p>
+<div class="two"><section><h2>Продажи по категориям</h2><table><tr><th>Категория</th><th class="r">Штук</th><th class="r">Выручка</th></tr>
+{% for r in by_cat %}<tr><td>{{ r.Категория }}</td><td class="r">{{ r.Штук }}</td><td class="r">{{ r.Выручка|money }}</td></tr>{% endfor %}</table>
+<h2>Менеджеры</h2><table><tr><th>Менеджер</th><th class="r">Заказов</th><th class="r">Сумма</th></tr>
+{% for r in by_mgr %}<tr><td>{{ r.ФИОМенеджера }}</td><td class="r">{{ r.Заказов }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table></section>
+<section><h2>Заказы по статусам</h2><table><tr><th>Статус</th><th class="r">Заказов</th></tr>
+{% for r in by_st %}<tr><td>{{ r.Статус }}</td><td class="r">{{ r.Заказов }}</td></tr>{% endfor %}</table>
+<h2>Способы оплаты</h2><table><tr><th>Способ</th><th class="r">Платежей</th><th class="r">Сумма</th></tr>
+{% for r in by_pay %}<tr><td>{{ r.СпособОплаты }}</td><td class="r">{{ r.Платежей }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table>
+<h2>Популярные товары</h2><table><tr><th>Товар</th><th class="r">Штук</th></tr>
+{% for r in top %}<tr><td>{{ r.Название }}</td><td class="r">{{ r.Штук }}</td></tr>{% endfor %}</table></section></div>{% endblock %}

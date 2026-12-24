@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Поставка №{{ d.КодПоставки }}{% endblock %}{% block body %}
+<h1>Поставка №{{ d.КодПоставки }}</h1>
+<table class="kv"><tr><th>Дата</th><td>{{ d.Дата|date }}</td></tr><tr><th>Поставщик</th><td>{{ d.НазваниеПоставщика }}, {{ d.Город }}</td></tr>
+<tr><th>Контакты</th><td>{{ d.Телефон }}, {{ d.Email }}</td></tr><tr><th>Сумма</th><td><b>{{ d.Сумма|money }}</b></td></tr></table>
+<h2>Товары в поставке</h2>
+<table><tr><th>Артикул</th><th>Название</th><th>Категория</th><th class="r">Цена</th><th>Статус</th></tr>
+{% for r in rows %}<tr><td>{{ r.Артикул }}</td><td><a href="{{ url_for('item_detail', art=r.Артикул) }}">{{ r.Название }}</a></td><td>{{ r.Категория }}</td><td class="r">{{ r.Цена|money }}</td><td>{{ r.Статус }}</td></tr>{% endfor %}</table>{% endblock %}

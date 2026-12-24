@@ -1,0 +1,10 @@
+﻿-- Схема БД (Access SQL). Один оператор на строку.
+CREATE TABLE [Поставщик] ([КодПоставщика] COUNTER PRIMARY KEY, [Название] TEXT(150) NOT NULL, [Город] TEXT(80) NOT NULL, [Телефон] TEXT(20) NOT NULL, [Email] TEXT(100) NOT NULL)
+CREATE TABLE [Менеджер] ([КодМенеджера] COUNTER PRIMARY KEY, [ФИО] TEXT(150) NOT NULL, [Телефон] TEXT(20) NOT NULL, [Email] TEXT(100) NOT NULL)
+CREATE TABLE [Клиент] ([КодКлиента] COUNTER PRIMARY KEY, [ФИО] TEXT(150) NOT NULL, [Телефон] TEXT(20) NOT NULL, [Адрес] TEXT(255) NOT NULL, [Email] TEXT(100))
+CREATE TABLE [Услуга] ([КодУслуги] COUNTER PRIMARY KEY, [Название] TEXT(100) NOT NULL, [Категория] TEXT(80) NOT NULL, [Стоимость] CURRENCY NOT NULL)
+CREATE TABLE [Поставка] ([КодПоставки] COUNTER PRIMARY KEY, [Дата] DATETIME NOT NULL, [Сумма] CURRENCY NOT NULL, [КодПоставщика] LONG NOT NULL)
+CREATE TABLE [Товар] ([Артикул] TEXT(30) PRIMARY KEY, [Название] TEXT(150) NOT NULL, [Категория] TEXT(80) NOT NULL, [Производитель] TEXT(100) NOT NULL, [Цена] CURRENCY NOT NULL, [Статус] TEXT(30) NOT NULL, [ВидЖивотного] TEXT(50) NOT NULL, [Описание] MEMO, [Состав] MEMO, [ВесОбъём] TEXT(30), [СрокГодности] DATETIME, [Фото] TEXT(255), [КодПоставки] LONG NOT NULL)
+CREATE TABLE [Заказ] ([НомерЗаказа] COUNTER PRIMARY KEY, [Дата] DATETIME NOT NULL, [Статус] TEXT(30) NOT NULL, [ИтоговаяСумма] CURRENCY NOT NULL, [КодКлиента] LONG NOT NULL, [КодМенеджера] LONG NOT NULL, [КодУслуги] LONG)
+CREATE TABLE [СоставЗаказа] ([КодСостава] COUNTER PRIMARY KEY, [Количество] LONG NOT NULL, [ЦенаНаМоментПродажи] CURRENCY NOT NULL, [НомерЗаказа] LONG NOT NULL, [Артикул] TEXT(30) NOT NULL)
+CREATE TABLE [Оплата] ([КодОплаты] COUNTER PRIMARY KEY, [Дата] DATETIME NOT NULL, [Сумма] CURRENCY NOT NULL, [СпособОплаты] TEXT(50) NOT NULL, [НомерЗаказа] LONG NOT NULL)

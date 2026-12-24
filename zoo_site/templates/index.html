@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Обзор магазина</h1>
+<div class="cards">
+  <div class="card"><b>{{ st.stock }}</b><span>товаров в наличии</span><small>всего в каталоге: {{ st.items }}</small></div>
+  <div class="card"><b>{{ st.open }}</b><span>заказов в работе</span><small>всего заказов: {{ st.orders }}</small></div>
+  <div class="card"><b>{{ st.revenue|money }}</b><span>принято оплат</span><small>клиентов: {{ st.clients }}</small></div>
+</div>
+<p><a class="btn" href="{{ url_for('order_new') }}">+ Оформить заказ</a> <a class="btn" href="{{ url_for('item_form') }}">+ Новый товар</a></p>
+<h2>Последние заказы</h2>
+<table><tr><th>№</th><th>Дата</th><th>Клиент</th><th>Менеджер</th><th>Статус</th><th class="r">Сумма</th></tr>
+{% for r in last %}<tr><td><a href="{{ url_for('order_detail', num=r.НомерЗаказа) }}">{{ r.НомерЗаказа }}</a></td><td>{{ r.Дата|date }}</td><td>{{ r.ФИОКлиента }}</td><td>{{ r.ФИОМенеджера }}</td><td>{{ r.Статус }}</td><td class="r">{{ r.ИтоговаяСумма|money }}</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Менеджеры{% endblock %}{% block body %}
+<h1>Менеджеры</h1>
+<table><tr><th>ФИО</th><th>Телефон</th><th>Email</th><th class="r">Заказов</th></tr>
+{% for r in rows %}<tr><td>{{ r.ФИО }}</td><td>{{ r.Телефон }}</td><td>{{ r.Email }}</td><td class="r">{{ r.Заказов }}</td></tr>{% endfor %}</table>{% endblock %}

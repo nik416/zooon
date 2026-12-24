@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Новый заказ{% endblock %}{% block body %}
+<h1>Оформление заказа</h1>
+<form method="post" class="form wide">
+<div class="grid3"><label>Клиент<select name="client">{% for c in clients %}<option value="{{ c.КодКлиента }}">{{ c.ФИО }}</option>{% endfor %}</select></label>
+<label>Менеджер<select name="manager">{% for m in managers %}<option value="{{ m.КодМенеджера }}">{{ m.ФИО }}</option>{% endfor %}</select></label>
+<label>Дополнительная услуга<select name="serv" id="serv"><option value="" data-c="0">Без услуги</option>{% for u in services %}<option value="{{ u.КодУслуги }}" data-c="{{ u.Стоимость|int }}">{{ u.Название }} ({{ u.Стоимость|money }})</option>{% endfor %}</select></label></div>
+<h2>Товары в наличии (укажите количество)</h2>
+<div class="scroll"><table><tr><th style="width:80px">Кол-во</th><th>Артикул</th><th>Название</th><th>Вес/объём</th><th class="r">Цена</th></tr>
+{% for r in stock %}<tr><td><input type="number" min="0" value="0" name="qty_{{ r.Артикул }}" data-p="{{ r.Цена|int }}" style="width:65px"></td><td>{{ r.Артикул }}</td><td>{{ r.Название }}</td><td>{{ r.ВесОбъём or '—' }}</td><td class="r">{{ r.Цена|money }}</td></tr>{% endfor %}</table></div>
+<p class="total">Итого: <b id="total">0 ₽</b></p>
+<button class="btn">Оформить заказ</button> <a href="{{ url_for('orders') }}">Отмена</a></form>
+<script>
+function calc(){ let t = +document.querySelector('#serv option:checked').dataset.c;
+  document.querySelectorAll('input[type=number]').forEach(i => t += (+i.value || 0) * +i.dataset.p);
+  document.getElementById('total').textContent = t.toLocaleString('ru-RU') + ' ₽'; }
+document.addEventListener('input', calc); document.addEventListener('change', calc); calc();
+</script>{% endblock %}

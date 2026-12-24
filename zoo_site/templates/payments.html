@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Оплаты{% endblock %}{% block body %}
+<h1>Оплаты</h1><p class="muted">Платежей: {{ rows|length }}, на сумму {{ total|money }}</p>
+<div class="scroll"><table><tr><th>№</th><th>Дата</th><th>Заказ</th><th>Клиент</th><th>Способ</th><th class="r">Сумма</th></tr>
+{% for r in rows %}<tr><td>{{ r.КодОплаты }}</td><td>{{ r.Дата|date }}</td><td><a href="{{ url_for('order_detail', num=r.НомерЗаказа) }}">№{{ r.НомерЗаказа }}</a></td><td>{{ r.ФИОКлиента }}</td><td>{{ r.СпособОплаты }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table></div>{% endblock %}

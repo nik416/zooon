@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Изменение товара' if edit else 'Новый товар' }}</h1>
+<form method="post" class="form">
+<div class="grid2"><label>Артикул*<input name="art" value="{{ it.get('Артикул') or '' }}" {{ 'readonly' if edit }} required></label>
+<label>Статус*<select name="status">{% for s in ITEM_STATUSES %}<option {{ 'selected' if it.get('Статус') == s }}>{{ s }}</option>{% endfor %}</select></label></div>
+<label>Название*<input name="name" value="{{ it.get('Название') or '' }}" required></label>
+<div class="grid2"><label>Категория*<input name="cat" value="{{ it.get('Категория') or '' }}" required></label>
+<label>Производитель*<input name="maker" value="{{ it.get('Производитель') or '' }}" required></label></div>
+<div class="grid3"><label>Цена, ₽*<input name="price" value="{{ it.get('Цена') or '' }}" required></label>
+<label>Вид животного*<input name="animal" value="{{ it.get('ВидЖивотного') or '' }}" required></label>
+<label>Вес / объём<input name="vol" value="{{ it.get('ВесОбъём') or '' }}"></label></div>
+<div class="grid2"><label>Срок годности<input type="date" name="expiry" value="{{ (it.get('СрокГодности')|string)[:10] if it.get('СрокГодности') else '' }}"></label>
+<label>Поставка*<select name="dlv">{% for d in dlvs %}<option value="{{ d.КодПоставки }}" {{ 'selected' if it.get('КодПоставки')|string == d.КодПоставки|string }}>№{{ d.КодПоставки }} от {{ d.Дата|date }}</option>{% endfor %}</select></label></div>
+<label>Описание<textarea name="desc" rows="2">{{ it.get('Описание') or '' }}</textarea></label>
+<label>Состав<textarea name="comp" rows="2">{{ it.get('Состав') or '' }}</textarea></label>
+<label>Фото (путь к файлу)<input name="photo" value="{{ it.get('Фото') or '' }}"></label>
+<button class="btn">Сохранить</button> <a href="{{ url_for('items') }}">Отмена</a></form>{% endblock %}

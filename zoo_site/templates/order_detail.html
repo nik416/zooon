@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Заказ №{{ o.НомерЗаказа }}{% endblock %}{% block body %}
+<h1>Заказ №{{ o.НомерЗаказа }}</h1>
+<table class="kv"><tr><th>Дата</th><td>{{ o.Дата|date }}</td></tr><tr><th>Статус</th><td><b>{{ o.Статус }}</b></td></tr>
+<tr><th>Клиент</th><td>{{ o.ФИОКлиента }}</td></tr><tr><th>Менеджер</th><td>{{ o.ФИОМенеджера }}</td></tr>
+<tr><th>Услуга</th><td>{% if serv %}{{ serv.Название }} ({{ serv.Категория }}), {{ serv.Стоимость|money }}{% else %}—{% endif %}</td></tr>
+<tr><th>Оплата</th><td>{% if pay %}{{ pay.Дата|date }}, {{ pay.СпособОплаты }}, {{ pay.Сумма|money }}{% else %}не оплачен{% endif %}</td></tr></table>
+<h2>Состав заказа</h2>
+<table><tr><th>Артикул</th><th>Название</th><th class="r">Кол-во</th><th class="r">Цена</th><th class="r">Сумма</th></tr>
+{% for l in lines %}<tr><td>{{ l.Артикул }}</td><td><a href="{{ url_for('item_detail', art=l.Артикул) }}">{{ l.Название }}</a></td><td class="r">{{ l.Количество }}</td><td class="r">{{ l.ЦенаНаМоментПродажи|money }}</td><td class="r">{{ l.Сумма|money }}</td></tr>{% endfor %}
+{% if serv %}<tr><td colspan="4">Услуга: {{ serv.Название }}</td><td class="r">{{ serv.Стоимость|money }}</td></tr>{% endif %}
+<tr class="sum"><td colspan="4"><b>Итого</b></td><td class="r"><b>{{ o.ИтоговаяСумма|money }}</b></td></tr></table>
+<h2>Обработка заказа</h2>
+{% if o.Статус == 'оформлен' %}
+<form method="post" action="{{ url_for('order_action', num=o.НомерЗаказа) }}" class="row"><input type="hidden" name="action" value="pay">
+<select name="method">{% for m in PAY_METHODS %}<option>{{ m }}</option>{% endfor %}</select><button class="btn">Принять оплату</button></form>
+{% elif o.Статус == 'оплачен' %}
+<form method="post" action="{{ url_for('order_action', num=o.НомерЗаказа) }}" class="inline"><input type="hidden" name="action" value="collect"><button class="btn">Заказ собран</button></form>
+{% elif o.Статус == 'собран' %}
+<form method="post" action="{{ url_for('order_action', num=o.НомерЗаказа) }}" class="inline"><input type="hidden" name="action" value="issue"><button class="btn">Выдать заказ</button></form>
+{% endif %}
+{% if o.Статус in ['оформлен', 'оплачен', 'собран'] %}
+<form method="post" action="{{ url_for('order_action', num=o.НомерЗаказа) }}" class="inline" onsubmit="return confirm('Отменить заказ?')"><input type="hidden" name="action" value="cancel"><button class="btn danger">Отменить заказ</button></form>
+{% else %}<p class="muted">Заказ закрыт.</p>{% endif %}{% endblock %}

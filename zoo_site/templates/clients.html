@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Клиенты{% endblock %}{% block body %}
+<div class="head"><h1>Клиенты</h1><a class="btn" href="{{ url_for('client_form') }}">+ Новый клиент</a></div>
+<div class="scroll"><table><tr><th>ФИО</th><th>Телефон</th><th>Адрес</th><th>Email</th><th class="r">Заказов</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('client_form', cid=r.КодКлиента) }}">{{ r.ФИО }}</a></td><td>{{ r.Телефон }}</td><td>{{ r.Адрес }}</td><td>{{ r.Email or '—' }}</td><td class="r">{{ r.Заказов }}</td></tr>{% endfor %}</table></div>{% endblock %}
